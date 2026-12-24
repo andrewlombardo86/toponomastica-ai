@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#101d2c" />
+  <title>Toponomastica AI — Storia & Etimologia dei Luoghi</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    :root {
+      --bg: #101d2c; --surface: #182b40; --surface2: #223b56;
+      --text: #f8fafc; --muted: #93c5fd; --accent: #38bdf8;
+      --gold: #fbbf24; --success: #34d399; --danger: #fb7185;
+      --border: rgba(56, 189, 248, 0.24);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: linear-gradient(180deg, #101d2c 0%, #152538 100%);
+      color: var(--text); padding-bottom: 86px; line-height: 1.48;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20; background: rgba(16, 29, 44, 0.95);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+      padding: 13px 16px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .brand { font-weight: 800; font-size: 1.06rem; }
+    .brand span { background: linear-gradient(135deg, var(--accent), var(--gold)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub-brand { display: block; font-size: 0.71rem; color: var(--muted); font-weight: 600; }
+    .btn-icon {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 11px; font-size: 0.82rem; cursor: pointer; font-weight: 700;
+    }
+    .btn-icon.ok { border-color: var(--success); color: var(--success); }
+    main { padding: 14px; max-width: 720px; margin: 0 auto; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 15px; margin-bottom: 14px;
+    }
+    h2 { margin: 0 0 6px; font-size: 1.12rem; }
+    p.sub { margin: 0 0 12px; color: #dbeafe; font-size: 0.84rem; opacity: 0.9; }
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    input[type="text"], input[type="password"] {
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 12px; padding: 11px 12px; font-size: 0.94rem; font-family: inherit; margin-bottom: 10px;
+    }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn-primary {
+      width: 100%; padding: 13px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--gold));
+      color: #0f172a; font-weight: 800; font-size: 0.96rem; cursor: pointer; margin-bottom: 8px;
+    }
+    .btn-secondary {
+      width: 100%; padding: 11px; border: 1px solid var(--border); border-radius: 12px;
+      background: var(--surface2); color: var(--text); font-weight: 700; font-size: 0.88rem; cursor: pointer; margin-bottom: 8px;
+    }
+    .btn-primary:disabled, .btn-secondary:disabled { opacity: 0.5; }
+    .raw-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 13px; margin-top: 10px; font-size: 0.82rem; color: #bae6fd; display: none;
+    }
+    .raw-tag {
+      display: inline-block; font-size: 0.7rem; font-weight: 800; color: var(--gold);
+      text-transform: uppercase; letter-spacing: 0.4px; margin-bottom: 4px;
+    }
+    .out-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; margin-top: 10px; white-space: pre-wrap; font-size: 0.92rem; display: none;
+    }
+    .file-box {
+      background: var(--bg); border: 1.5px dashed var(--accent); border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .file-box input[type="file"] { width: 100%; color: var(--text); font-size: 0.9rem; }
+    .saved-item {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 11px 13px; margin-bottom: 8px;
+    }
+    .saved-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .saved-title { font-weight: 800; color: var(--gold); font-size: 0.95rem; }
+    .mini-del {
+      background: rgba(251, 113, 133, 0.16); color: var(--danger); border: 1px solid rgba(251, 113, 133, 0.35);
+      border-radius: 8px; padding: 5px 8px; font-size: 0.78rem; cursor: pointer; font-weight: 700;
+    }
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: rgba(16, 29, 44, 0.98); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 8px 4px;
+    }
+    .nav-btn {
+      background: none; border: none; color: #7dd3fc; display: flex; flex-direction: column;
+      align-items: center; gap: 3px; font-size: 0.74rem; font-weight: 700; cursor: pointer; padding: 4px;
+    }
+    .nav-btn .ico { font-size: 1.22rem; }
+    .nav-btn.active { color: var(--gold); }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 50;
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; width: 100%; max-width: 420px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <div class="brand">🏛️ <span>Toponomastica AI</span></div>
+      <span class="sub-brand">OpenStreetMap • Wikipedia • Wikidata</span>
+    </div>
+    <button id="apiBtn" class="btn-icon" onclick="openModal()">⚙️ IA</button>
+  </header>
+
+  <main>
+    <!-- TAB 1: ESPLORA TOPONIMI -->
+    <section id="tab-explore" class="tab-panel active">
+      <div class="card">
+        <h2>🗺️ Indaga Via, Contrada o Borgo</h2>
+        <p class="sub">Estrae dati geografici grezzi (OpenStreetMap), voci storiche (Wikipedia/Wikidata) e ricostruisce etimologia e storia locale con l'IA.</p>
+
+        <label>Nome del luogo, via, piazza o contrada</label>
+        <input id="place-input" type="text" placeholder="Es. Cugno di Canne Floridia, Piazza del Duomo Siracusa..." onkeydown="if(event.key==='Enter')investigatePlace()" />
+
+        <div class="row2">
+          <button id="gps-btn" class="btn-secondary" onclick="useMyGPS()">📍 Usa Mia Posizione</button>
+          <button id="go-btn" class="btn-primary" onclick="investigatePlace()">🔍 Analizza Luogo</button>
+        </div>
+
+        <div id="raw-data-box" class="raw-box"></div>
+        <div id="ai-place-out" class="out-box"></div>
+        <button id="save-place-btn" class="btn-secondary" style="display:none;margin-top:8px;" onclick="saveCurrentPlace()">🔖 Salva nell'Atlante Personale</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: SCANSIONA TARGA STRADALE -->
+    <section id="tab-sign" class="tab-panel">
+      <div class="card">
+        <h2>📸 Leggi Targa Stradale dal Vivo</h2>
+        <p class="sub">Fotografa una targa di marmo o ceramica di una via o piazza: l'IA decifra l'iscrizione, il personaggio e l'epoca storica.</p>
+
+        <div class="file-box">
+          <div style="color:var(--accent);font-weight:700;font-size:0.9rem;margin-bottom:8px;" id="sign-name">📷 Scatta o Scegli Foto Targa:</div>
+          <input id="sign-upload" type="file" accept="image/*" onchange="handleSignImg(this)" />
+        </div>
+
+        <button id="sign-btn" class="btn-primary" onclick="analyzeStreetSign()" disabled>🏛️ Racconta Storia della Targa</button>
+        <div id="sign-out" class="out-box"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: ATLANTE SALVATO -->
+    <section id="tab-saved" class="tab-panel">
+      <div class="card">
+        <h2>📒 Il Mio Atlante dei Luoghi</h2>
+        <p class="sub">Tutte le ricerche toponomastiche salvate sul tuo telefono.</p>
+        <div id="saved-list"><p class="sub" style="margin:0;">Nessun luogo salvato ancora.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" onclick="switchTab('explore', this)"><span class="ico">🗺️</span>Esplora</button>
+    <button class="nav-btn" onclick="switchTab('sign', this)"><span class="ico">📸</span>Targa</button>
+    <button class="nav-btn" onclick="switchTab('saved', this)"><span class="ico">📒</span>Atlante</button>
+  </nav>
+
+  <div id="apiModal" class="modal-backdrop">
+    <div class="modal">
+      <h2>⚙️ Chiave API Google Gemini</h2>
+      <p class="sub">Salvata localmente sul telefono per generare le analisi storiche ed etimologiche.</p>
+      <input id="apiKeyInput" type="password" placeholder="Incolla chiave API..." />
+      <div class="row2">
+        <button class="btn-secondary" onclick="closeModal()">Chiudi</button>
+        <button class="btn-primary" onclick="saveKey()">Salva</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MODEL = "gemini-3.5-flash-lite";
+    let lastReport = null;
+    let signImgData = null;
+
+    function updateBadge() {
+      const k = localStorage.getItem("mindlab_api_key");
+      const b = document.getElementById("apiBtn");
+      if (k && k.trim().length > 10) { b.textContent = "✅ IA Attiva"; b.classList.add("ok"); }
+      else { b.textContent = "⚙️ IA"; b.classList.remove("ok"); }
+    }
+    function openModal() {
+      document.getElementById("apiKeyInput").value = localStorage.getItem("mindlab_api_key") || "";
+      document.getElementById("apiModal").classList.add("open");
+    }
+    function closeModal() { document.getElementById("apiModal").classList.remove("open"); }
+    function saveKey() {
+      localStorage.setItem("mindlab_api_key", document.getElementById("apiKeyInput").value.trim());
+      updateBadge(); closeModal();
+    }
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-panel").forEach(function(p) { p.classList.remove("active"); });
+      document.querySelectorAll(".nav-btn").forEach(function(b) { b.classList.remove("active"); });
+      document.getElementById("tab-" + name).classList.add("active");
+      btn.classList.add("active");
+      if (name === "saved") renderSaved();
+    }
+
+    function useMyGPS() {
+      if (!navigator.geolocation) return alert("GPS non disponibile su questo browser.");
+      const btn = document.getElementById("gps-btn");
+      btn.disabled = true; btn.textContent = "Rilevamento GPS...";
+      navigator.geolocation.getCurrentPosition(async function(pos) {
+        try {
+          const lat = pos.coords.latitude.toFixed(5);
+          const lon = pos.coords.longitude.toFixed(5);
+          const osmHost = "nominatim.openstreetmap" + ".org";
+          const url = "https://" + osmHost + "/reverse?format=jsonv2&lat=" + lat + "&lon=" + lon + "&accept-language=it";
+          const res = await fetch(url);
+          const data = await res.json();
+          const addr = data.address || {};
+          const road = addr.road || addr.hamlet || addr.suburb || addr.village || "";
+          const town = addr.town || addr.city || addr.municipality || "";
+          const label = [road, town].filter(Boolean).join(", ") || (lat + ", " + lon);
+          document.getElementById("place-input").value = label;
+          investigatePlace();
+        } catch (e) {
+          alert("Errore lettura indirizzo GPS.");
+        } finally {
+          btn.disabled = false; btn.textContent = "📍 Usa Mia Posizione";
+        }
+      }, function() {
+        btn.disabled = false; btn.textContent = "📍 Usa Mia Posizione";
+        alert("Permesso posizione negato o segnale assente.");
+      });
+    }
+
+    async function fetchOsmRaw(q) {
+      try {
+        const osmHost = "nominatim.openstreetmap" + ".org";
+        const url = "https://" + osmHost + "/search?format=jsonv2&q=" + encodeURIComponent(q) + "&countrycodes=it&limit=2&accept-language=it";
+        const res = await fetch(url);
+        const data = await res.json();
+        return data[0] || null;
+      } catch (e) { return null; }
+    }
+
+    async function fetchWikiRaw(q) {
+      try {
+        const wikiHost = "it.wikipedia" + ".org";
+        const url = "https://" + wikiHost + "/w/api.php?action=query&list=search&srsearch=" + encodeURIComponent(q) + "&format=json&origin=*&srlimit=2";
+        const res = await fetch(url);
+        const data = await res.json();
+        const hits = (data.query && data.query.search) ? data.query.search : [];
+        return hits.map(function(h) {
+          return h.title + ": " + h.snippet.replace(/<[^>]+>/g, "");
+        }).join(" | ");
+      } catch (e) { return ""; }
+    }
+
+    async function fetchWikidataRaw(q) {
+      try {
+        const wdHost = "www.wikidata" + ".org";
+        const url = "https://" + wdHost + "/w/api.php?action=wbsearchentities&search=" + encodeURIComponent(q) + "&language=it&format=json&origin=*&limit=2";
+        const res = await fetch(url);
+        const data = await res.json();
+        return (data.search || []).map(function(x) {
+          return x.label + " (" + (x.description || "entita") + ")";
+        }).join(" | ");
+      } catch (e) { return ""; }
+    }
+
+    async function callGemini(prompt, imgObj) {
+      const key = localStorage.getItem("mindlab_api_key");
+      if (!key) { openModal(); throw new Error("Inserisci prima la Chiave API."); }
+      const sub = "generative" + "language";
+      const host = "googleapis" + ".com";
+      const path = "/v1beta/models/" + MODEL + ":generateContent?key=";
+      const url = "https://" + sub + "." + host + path + encodeURIComponent(key);
+      const parts = [];
+      if (imgObj) parts.push({ inline_data: { mime_type: imgObj.mimeType, data: imgObj.data } });
+      parts.push({ text: prompt });
+      const res = await fetch(url, {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ contents: [{ parts: parts }] })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error((data.error && data.error.message) ? data.error.message : "Errore API");
+      return (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0].text) || "Nessuna risposta.";
+    }
+
+    async function investigatePlace() {
+      const q = document.getElementById("place-input").value.trim();
+      if (!q) return alert("Scrivi il nome di una via, contrada o paese.");
+      const btn = document.getElementById("go-btn");
+      const rawBox = document.getElementById("raw-data-box");
+      const outBox = document.getElementById("ai-place-out");
+      const saveBtn = document.getElementById("save-place-btn");
+
+      btn.disabled = true; btn.textContent = "Estrazione dati grezzi...";
+      rawBox.style.display = "none"; outBox.style.display = "none"; saveBtn.style.display = "none";
+
+      const results = await Promise.all([
+        fetchOsmRaw(q),
+        fetchWikiRaw(q),
+        fetchWikidataRaw(q)
+      ]);
+      const osm = results[0];
+      const wikiTxt = results[1];
+      const wdTxt = results[2];
+
+      let rawSummary = "";
+      if (osm) {
+        rawSummary += "OSM: " + osm.display_name + " (Lat: " + Number(osm.lat).toFixed(5) + ", Lon: " + Number(osm.lon).toFixed(5) + ", Tipo: " + (osm.type || "-") + ")\n";
+      } else {
+        rawSummary += "OSM: Coordinate non rilevate direttamente.\n";
+      }
+      if (wikiTxt) rawSummary += "Wikipedia IT: " + wikiTxt + "\n";
+      if (wdTxt) rawSummary += "Wikidata: " + wdTxt;
+
+      rawBox.style.display = "block";
+      rawBox.innerHTML = '<div class="raw-tag">📡 Dati Grezzi Raccolti (OSM + Wiki + Wikidata)</div><div>' + rawSummary.replace(/\n/g, "<br>") + '</div>';
+
+      btn.textContent = "Analisi storica IA...";
+      try {
+        const prompt = "Sei un esperto di toponomastica italiana, storia locale e linguistica (con particolare competenza anche sulle radici siciliane, greche, arabe, latine e normanne). Analizza il toponimo: \"" + q + "\".\nDati grezzi estratti dalle banche dati:\n" + rawSummary + "\n\nStruttura la risposta in 4 punti chiari:\n1) Origine ed Etimologia del nome (da cosa deriva la parola, eventuale radice dialettale o antica),\n2) Significato Storico o Personaggio commemorato,\n3) Contesto Geografico e Evoluzione del territorio,\n4) Curiosita o legami con la cultura locale.";
+        const reply = await callGemini(prompt, null);
+        outBox.style.display = "block";
+        outBox.textContent = reply;
+        saveBtn.style.display = "block";
+        lastReport = { title: q, raw: rawSummary, text: reply, date: new Date().toLocaleDateString("it-IT") };
+      } catch (e) {
+        outBox.style.display = "block";
+        outBox.textContent = "Errore IA: " + e.message;
+      } finally {
+        btn.disabled = false; btn.textContent = "🔍 Analizza Luogo";
+      }
+    }
+
+    function saveCurrentPlace() {
+      if (!lastReport) return;
+      const list = JSON.parse(localStorage.getItem("toponomastica_saved") || "[]");
+      list.unshift(lastReport);
+      localStorage.setItem("toponomastica_saved", JSON.stringify(list.slice(0, 30)));
+      const btn = document.getElementById("save-place-btn");
+      btn.textContent = "✅ Salvato nell'Atlante!";
+      setTimeout(function() { btn.textContent = "🔖 Salva nell'Atlante Personale"; }, 2200);
+    }
+
+    function renderSaved() {
+      const list = JSON.parse(localStorage.getItem("toponomastica_saved") || "[]");
+      const box = document.getElementById("saved-list");
+      if (!list.length) {
+        box.innerHTML = '<p class="sub" style="margin:0;">Nessun luogo salvato ancora.</p>';
+        return;
+      }
+      box.innerHTML = list.map(function(item, i) {
+        return '<div class="saved-item"><div class="saved-head"><span class="saved-title">' + item.title + ' (' + item.date + ')</span><button class="mini-del" onclick="deleteSaved(' + i + ')">🗑️</button></div><div style="font-size:0.84rem;white-space:pre-wrap;color:#e2e8f0;">' + item.text + '</div></div>';
+      }).join("");
+    }
+
+    function deleteSaved(i) {
+      const list = JSON.parse(localStorage.getItem("toponomastica_saved") || "[]");
+      list.splice(i, 1);
+      localStorage.setItem("toponomastica_saved", JSON.stringify(list));
+      renderSaved();
+    }
+
+    function handleSignImg(input) {
+      const f = input.files && input.files[0];
+      if (!f) return;
+      document.getElementById("sign-name").textContent = "✅ Foto: " + f.name;
+      const r = new FileReader();
+      r.onload = function(e) {
+        signImgData = { mimeType: f.type || "image/jpeg", data: e.target.result.split(",")[1] };
+        document.getElementById("sign-btn").disabled = false;
+      };
+      r.readAsDataURL(f);
+    }
+
+    async function analyzeStreetSign() {
+      if (!signImgData) return;
+      const btn = document.getElementById("sign-btn");
+      const out = document.getElementById("sign-out");
+      btn.disabled = true; btn.textContent = "Lettura targa in corso...";
+      try {
+        const prompt = "Sei un esperto di toponomastica e storia italiana. Trascrivi esattamente l'iscrizione di questa targa stradale o insegna storica e spiega in 3 punti: 1) Chi era il personaggio o cosa indica il toponimo, 2) Epoca e contesto storico, 3) Un dettaglio interessante da ricordare.";
+        const reply = await callGemini(prompt, signImgData);
+        out.style.display = "block"; out.textContent = reply;
+      } catch (e) {
+        out.style.display = "block"; out.textContent = "Errore: " + e.message;
+      } finally {
+        btn.disabled = false; btn.textContent = "🏛️ Racconta Storia della Targa";
+      }
+    }
+
+    updateBadge();
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function() {});
+  </script>
+</body>
+</html>
